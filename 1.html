@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: lightblue;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+    <!-- React Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function StudentForm() {
+
+    const [name, setName] = React.useState("");
+    const [email, setEmail] = React.useState("");
+    const [course, setCourse] = React.useState("");
+    const [message, setMessage] = React.useState("");
+
+    function register(e) {
+        e.preventDefault();
+
+        setMessage("Registration Successful! Welcome " + name);
+    }
+
+    return (
+        <div className="container">
+
+            <h2>Student Registration</h2>
+
+            <form onSubmit={register}>
+
+                <label>Name:</label>
+                <input type="text" required
+                    onChange={e => setName(e.target.value)} />
+
+                <label>Email:</label>
+                <input type="email" required
+                    onChange={e => setEmail(e.target.value)} />
+
+                <label>Course:</label>
+                <select required
+                    onChange={e => setCourse(e.target.value)}>
+                    <option value="">Select Course</option>
+                    <option>BCA</option>
+                    <option>B.Tech</option>
+                    <option>B.Sc</option>
+                    <option>MCA</option>
+                </select>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <h3>{message}</h3>
+
+        </div>
+    );
+}
+
+ReactDOM.createRoot(document.getElementById("root"))
+    .render(<StudentForm />);
+
+</script>
+
+</body>
+</html>
